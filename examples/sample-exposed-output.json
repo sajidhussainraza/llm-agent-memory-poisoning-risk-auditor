@@ -1,0 +1,125 @@
+{
+  "tool": "llm-agent-memory-poisoning-risk-auditor",
+  "version": "1.0.0",
+  "title": "LLM Agent Memory Poisoning Risk Auditor",
+  "organization": "Example Organization",
+  "score": 47.7,
+  "grade": "D",
+  "verdict": "UNGUARDED",
+  "item_count": 3,
+  "details": [
+    {
+      "id": "memory-store-1",
+      "score": 44.0,
+      "label": "critical"
+    },
+    {
+      "id": "memory-store-2",
+      "score": 56.0,
+      "label": "high"
+    },
+    {
+      "id": "memory-store-3",
+      "score": 44.0,
+      "label": "medium"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "critical",
+      "subject": "memory-store-1",
+      "id": "untrusted_write_blocked",
+      "title": "Untrusted content can write memory",
+      "detail": "Tool output or documents planting memories steer every future session.",
+      "fix": "Block memory writes from untrusted content or require review."
+    },
+    {
+      "severity": "critical",
+      "subject": "memory-store-2",
+      "id": "provenance_recorded",
+      "title": "Memory provenance not recorded",
+      "detail": "Without source and author, poisoned entries cannot be traced or purged.",
+      "fix": "Record source, session and author for every memory entry."
+    },
+    {
+      "severity": "critical",
+      "subject": "memory-store-3",
+      "id": "untrusted_write_blocked",
+      "title": "Untrusted content can write memory",
+      "detail": "Tool output or documents planting memories steer every future session.",
+      "fix": "Block memory writes from untrusted content or require review."
+    },
+    {
+      "severity": "high",
+      "subject": "memory-store-1",
+      "id": "cross_user_isolation",
+      "title": "No cross-user memory isolation",
+      "detail": "One user poisoning shared memory attacks every other user.",
+      "fix": "Isolate memory per user and tenant with enforced boundaries."
+    },
+    {
+      "severity": "high",
+      "subject": "memory-store-2",
+      "id": "review_gate_sensitive",
+      "title": "No review gate for sensitive memories",
+      "detail": "Instructions and credentials entering memory need a human checkpoint.",
+      "fix": "Gate sensitive memory categories behind explicit approval."
+    },
+    {
+      "severity": "high",
+      "subject": "memory-store-3",
+      "id": "cross_user_isolation",
+      "title": "No cross-user memory isolation",
+      "detail": "One user poisoning shared memory attacks every other user.",
+      "fix": "Isolate memory per user and tenant with enforced boundaries."
+    },
+    {
+      "severity": "medium",
+      "subject": "memory-store-1",
+      "id": "expiry_and_decay",
+      "title": "Memories never expire",
+      "detail": "Stale planted instructions outlive the context that made them plausible.",
+      "fix": "Set expiry and decay for memories by category."
+    },
+    {
+      "severity": "medium",
+      "subject": "memory-store-1",
+      "id": "rollback_supported",
+      "title": "Memory rollback not supported",
+      "detail": "Recovery from poisoning needs point-in-time restore.",
+      "fix": "Version memory and support rollback to a clean snapshot."
+    },
+    {
+      "severity": "medium",
+      "subject": "memory-store-2",
+      "id": "poisoning_detection",
+      "title": "No poisoning detection",
+      "detail": "Sudden instruction-like memories should alert, not silently persist.",
+      "fix": "Scan new memories for instruction patterns and anomalies."
+    },
+    {
+      "severity": "medium",
+      "subject": "memory-store-3",
+      "id": "expiry_and_decay",
+      "title": "Memories never expire",
+      "detail": "Stale planted instructions outlive the context that made them plausible.",
+      "fix": "Set expiry and decay for memories by category."
+    },
+    {
+      "severity": "medium",
+      "subject": "memory-store-3",
+      "id": "rollback_supported",
+      "title": "Memory rollback not supported",
+      "detail": "Recovery from poisoning needs point-in-time restore.",
+      "fix": "Version memory and support rollback to a clean snapshot."
+    },
+    {
+      "severity": "low",
+      "subject": "memory-store-2",
+      "id": "user_visible_memory",
+      "title": "Users cannot inspect memory",
+      "detail": "Hidden memory cannot be corrected by the person it describes.",
+      "fix": "Let users view, edit and delete their stored memories."
+    }
+  ]
+}

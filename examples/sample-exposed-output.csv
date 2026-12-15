@@ -1,0 +1,13 @@
+severity,subject,finding_id,title,detail,fix,score,grade,verdict
+critical,memory-store-1,untrusted_write_blocked,Untrusted content can write memory,Tool output or documents planting memories steer every future session.,Block memory writes from untrusted content or require review.,47.7,D,UNGUARDED
+critical,memory-store-2,provenance_recorded,Memory provenance not recorded,"Without source and author, poisoned entries cannot be traced or purged.","Record source, session and author for every memory entry.",47.7,D,UNGUARDED
+critical,memory-store-3,untrusted_write_blocked,Untrusted content can write memory,Tool output or documents planting memories steer every future session.,Block memory writes from untrusted content or require review.,47.7,D,UNGUARDED
+high,memory-store-1,cross_user_isolation,No cross-user memory isolation,One user poisoning shared memory attacks every other user.,Isolate memory per user and tenant with enforced boundaries.,47.7,D,UNGUARDED
+high,memory-store-2,review_gate_sensitive,No review gate for sensitive memories,Instructions and credentials entering memory need a human checkpoint.,Gate sensitive memory categories behind explicit approval.,47.7,D,UNGUARDED
+high,memory-store-3,cross_user_isolation,No cross-user memory isolation,One user poisoning shared memory attacks every other user.,Isolate memory per user and tenant with enforced boundaries.,47.7,D,UNGUARDED
+medium,memory-store-1,expiry_and_decay,Memories never expire,Stale planted instructions outlive the context that made them plausible.,Set expiry and decay for memories by category.,47.7,D,UNGUARDED
+medium,memory-store-1,rollback_supported,Memory rollback not supported,Recovery from poisoning needs point-in-time restore.,Version memory and support rollback to a clean snapshot.,47.7,D,UNGUARDED
+medium,memory-store-2,poisoning_detection,No poisoning detection,"Sudden instruction-like memories should alert, not silently persist.",Scan new memories for instruction patterns and anomalies.,47.7,D,UNGUARDED
+medium,memory-store-3,expiry_and_decay,Memories never expire,Stale planted instructions outlive the context that made them plausible.,Set expiry and decay for memories by category.,47.7,D,UNGUARDED
+medium,memory-store-3,rollback_supported,Memory rollback not supported,Recovery from poisoning needs point-in-time restore.,Version memory and support rollback to a clean snapshot.,47.7,D,UNGUARDED
+low,memory-store-2,user_visible_memory,Users cannot inspect memory,Hidden memory cannot be corrected by the person it describes.,"Let users view, edit and delete their stored memories.",47.7,D,UNGUARDED

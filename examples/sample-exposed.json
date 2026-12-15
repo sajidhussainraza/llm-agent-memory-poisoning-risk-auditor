@@ -1,0 +1,41 @@
+{
+  "organization": "Example Organization",
+  "memory_stores": [
+    {
+      "id": "memory-store-1",
+      "criticality": "critical",
+      "untrusted_write_blocked": false,
+      "provenance_recorded": true,
+      "cross_user_isolation": false,
+      "review_gate_sensitive": true,
+      "expiry_and_decay": false,
+      "poisoning_detection": true,
+      "rollback_supported": false,
+      "user_visible_memory": true
+    },
+    {
+      "id": "memory-store-2",
+      "criticality": "high",
+      "untrusted_write_blocked": true,
+      "provenance_recorded": false,
+      "cross_user_isolation": true,
+      "review_gate_sensitive": false,
+      "expiry_and_decay": true,
+      "poisoning_detection": false,
+      "rollback_supported": true,
+      "user_visible_memory": false
+    },
+    {
+      "id": "memory-store-3",
+      "criticality": "medium",
+      "untrusted_write_blocked": false,
+      "provenance_recorded": true,
+      "cross_user_isolation": false,
+      "review_gate_sensitive": true,
+      "expiry_and_decay": false,
+      "poisoning_detection": true,
+      "rollback_supported": false,
+      "user_visible_memory": true
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+LLM Agent Memory Poisoning Risk Auditor
+=======================================
+Organization: Example Organization
+Score: 0.0/100  Grade: F  Verdict: CRITICAL
+Items assessed: 3  Findings: 24
+
+Item scores:
+  - memory-store-1: 0.0/100 (critical)
+  - memory-store-2: 0.0/100 (high)
+  - memory-store-3: 0.0/100 (medium)
+
+Findings (most severe first):
+[CRITICAL] memory-store-1: Memory provenance not recorded
+  Without source and author, poisoned entries cannot be traced or purged.
+  Fix: Record source, session and author for every memory entry.
+[CRITICAL] memory-store-1: Untrusted content can write memory
+  Tool output or documents planting memories steer every future session.
+  Fix: Block memory writes from untrusted content or require review.
+[CRITICAL] memory-store-2: Memory provenance not recorded
+  Without source and author, poisoned entries cannot be traced or purged.
+  Fix: Record source, session and author for every memory entry.
+[CRITICAL] memory-store-2: Untrusted content can write memory
+  Tool output or documents planting memories steer every future session.
+  Fix: Block memory writes from untrusted content or require review.
+[CRITICAL] memory-store-3: Memory provenance not recorded
+  Without source and author, poisoned entries cannot be traced or purged.
+  Fix: Record source, session and author for every memory entry.
+[CRITICAL] memory-store-3: Untrusted content can write memory
+  Tool output or documents planting memories steer every future session.
+  Fix: Block memory writes from untrusted content or require review.
+[HIGH] memory-store-1: No cross-user memory isolation
+  One user poisoning shared memory attacks every other user.
+  Fix: Isolate memory per user and tenant with enforced boundaries.
+[HIGH] memory-store-1: No review gate for sensitive memories
+  Instructions and credentials entering memory need a human checkpoint.
+  Fix: Gate sensitive memory categories behind explicit approval.
+[HIGH] memory-store-2: No cross-user memory isolation
+  One user poisoning shared memory attacks every other user.
+  Fix: Isolate memory per user and tenant with enforced boundaries.
+[HIGH] memory-store-2: No review gate for sensitive memories
+  Instructions and credentials entering memory need a human checkpoint.
+  Fix: Gate sensitive memory categories behind explicit approval.
+[HIGH] memory-store-3: No cross-user memory isolation
+  One user poisoning shared memory attacks every other user.
+  Fix: Isolate memory per user and tenant with enforced boundaries.
+[HIGH] memory-store-3: No review gate for sensitive memories
+  Instructions and credentials entering memory need a human checkpoint.
+  Fix: Gate sensitive memory categories behind explicit approval.
+[MEDIUM] memory-store-1: Memories never expire
+  Stale planted instructions outlive the context that made them plausible.
+  Fix: Set expiry and decay for memories by category.
+[MEDIUM] memory-store-1: No poisoning detection
+  Sudden instruction-like memories should alert, not silently persist.
+  Fix: Scan new memories for instruction patterns and anomalies.
+[MEDIUM] memory-store-1: Memory rollback not supported
+  Recovery from poisoning needs point-in-time restore.
+  Fix: Version memory and support rollback to a clean snapshot.
+[MEDIUM] memory-store-2: Memories never expire
+  Stale planted instructions outlive the context that made them plausible.
+  Fix: Set expiry and decay for memories by category.
+[MEDIUM] memory-store-2: No poisoning detection
+  Sudden instruction-like memories should alert, not silently persist.
+  Fix: Scan new memories for instruction patterns and anomalies.
+[MEDIUM] memory-store-2: Memory rollback not supported
+  Recovery from poisoning needs point-in-time restore.
+  Fix: Version memory and support rollback to a clean snapshot.
+[MEDIUM] memory-store-3: Memories never expire
+  Stale planted instructions outlive the context that made them plausible.
+  Fix: Set expiry and decay for memories by category.
+[MEDIUM] memory-store-3: No poisoning detection
+  Sudden instruction-like memories should alert, not silently persist.
+  Fix: Scan new memories for instruction patterns and anomalies.
+[MEDIUM] memory-store-3: Memory rollback not supported
+  Recovery from poisoning needs point-in-time restore.
+  Fix: Version memory and support rollback to a clean snapshot.
+[LOW] memory-store-1: Users cannot inspect memory
+  Hidden memory cannot be corrected by the person it describes.
+  Fix: Let users view, edit and delete their stored memories.
+[LOW] memory-store-2: Users cannot inspect memory
+  Hidden memory cannot be corrected by the person it describes.
+  Fix: Let users view, edit and delete their stored memories.
+[LOW] memory-store-3: Users cannot inspect memory
+  Hidden memory cannot be corrected by the person it describes.
+  Fix: Let users view, edit and delete their stored memories.
+
+Note: declared-data audit only. Verify declarations against the live system before acting.

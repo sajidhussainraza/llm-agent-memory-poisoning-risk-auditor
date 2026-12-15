@@ -1,0 +1,28 @@
+{
+  "tool": "llm-agent-memory-poisoning-risk-auditor",
+  "version": "1.0.0",
+  "title": "LLM Agent Memory Poisoning Risk Auditor",
+  "organization": "Example Organization",
+  "score": 100.0,
+  "grade": "A",
+  "verdict": "HARDENED",
+  "item_count": 3,
+  "details": [
+    {
+      "id": "memory-store-1",
+      "score": 100.0,
+      "label": "critical"
+    },
+    {
+      "id": "memory-store-2",
+      "score": 100.0,
+      "label": "high"
+    },
+    {
+      "id": "memory-store-3",
+      "score": 100.0,
+      "label": "medium"
+    }
+  ],
+  "findings": []
+}
